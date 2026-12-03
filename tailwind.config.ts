@@ -65,8 +65,10 @@ const config: Config = {
       },
       fontFamily: {
         allison: ["Allison", "cursive"],
-        headline: ["Playfair Display", "serif"],
-        body: ["Inter", "sans-serif"],
+        headline: ["var(--font-nunito)", "Nunito", "sans-serif"],
+        heading: ["var(--font-nunito)", "Nunito", "sans-serif"],
+        body: ["var(--font-nunito)", "Nunito", "sans-serif"],
+        sans: ["var(--font-nunito)", "Nunito", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {

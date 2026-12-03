@@ -97,11 +97,11 @@ export function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-20 items-center">
             <Link href="/" className="flex items-center gap-3 cursor-pointer group">
-              <LucianaLogo className="w-10 h-10 md:w-12 md:h-12 transition-transform duration-500 group-hover:rotate-12" />
-              <div className="flex flex-col">
-                <span className="text-4xl md:text-5xl font-allison text-foreground leading-none pt-2">luciana telles</span>
-                <span className="text-[9px] md:text-[11px] uppercase tracking-[0.15em] text-primary font-bold mt-1">Psicologia Clínica | Psico Oncologia | Cuidados Paliativos | Luto</span>
-              </div>
+              <LucianaLogo className="h-12 md:h-14 w-auto shrink-0 transition-transform duration-300 group-hover:scale-105" />
+              <span className="hidden sm:inline-block text-[8px] md:text-[10px] uppercase tracking-[0.12em] text-primary font-bold leading-tight max-w-[220px] xl:max-w-none">
+                Psicologia Clínica | Neurociência | Cuidados Paliativos | Luto |{' '}
+                <span className="whitespace-nowrap">Psico Oncologia</span>
+              </span>
             </Link>
             <div className="hidden lg:flex items-center space-x-1">
               <NavLink href="/" label="Início" />

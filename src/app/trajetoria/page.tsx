@@ -97,19 +97,26 @@ export default function TrajetoriaPage() {
           </ScrollReveal>
 
           <ScrollReveal direction="up" delay={100}>
-            <div className="p-8 bg-secondary border-l-8 border-primary rounded-3xl hover-lift">
-              <h3 className="text-2xl font-bold text-muted-foreground mb-4">Experiência</h3>
-              <p className="mb-2 font-bold">Psicóloga Clínica:</p>
-              <p className="mb-2"><strong>Abrale:</strong> Foco em onco-hematologia e Cuidados Paliativos</p>
-              <p className="mb-2"><strong>Residencial Sênior Leger:</strong> Foco na saúde do idoso em Instituições.</p>
-              <p className="mb-4"><strong>Consultório Particular:</strong> Cuidado em saúde mental em fases de transição.</p>
-              <p className="mb-2 font-bold">Docente/Tutora/Palestrante:</p>
-              <p>Foco em tutoria e docência em psico-oncologia; mercado de trabalho & adoecimento; luto; comunicação em saúde e inteligência emocional.</p>
+            <div className="p-8 bg-secondary border-l-8 border-primary rounded-3xl hover-lift space-y-4">
+              <h3 className="text-2xl font-bold text-muted-foreground">Experiência profissional</h3>
+
+              <div className="space-y-2">
+                <p className="font-bold text-foreground">Assistência psicológica:</p>
+                <p><strong>Abrale e Abrasta:</strong> Atuação em onco-hematologia (câncer do sangue), doenças hematológicas (do sangue), cuidados paliativos e saúde mental, com assistência a pacientes e familiares; articulação com a rede de cuidado e voluntariado; coordenação do serviço e do comitê de cuidados paliativos, desenvolvimento e gestão de projetos.</p>
+                <p><strong>Residencial Sênior Leger:</strong> Assistência psicológica à pessoa idosa institucionalizada, acompanhamento familiar, implementação de projetos e atuação interdisciplinar nos processos de envelhecimento e adoecimento para promoção de qualidade de vida.</p>
+                <p><strong>Consultório particular:</strong> Acompanhamento psicológico com foco na saúde mental e emocional nas diferentes experiências e ciclos da vida.</p>
+              </div>
+
+              <div className="space-y-2 pt-2">
+                <p className="font-bold text-foreground">Gestão e desenvolvimento de projetos:</p>
+                <p><strong>Ophicina de Cuidados Paliativos:</strong> Diretora executiva, com atuação na gestão de projetos, educação em saúde, produção e disseminação de conhecimento em cuidados paliativos.</p>
+                <p><strong>Docência, tutoria e palestras:</strong> Atuação na formação e no desenvolvimento de profissionais, abordando temas como psico-oncologia, cuidados paliativos, luto, saúde mental, comunicação em saúde, inteligência emocional e as interfaces entre trabalho e adoecimento.</p>
+              </div>
             </div>
           </ScrollReveal>
 
           <div className="grid md:grid-cols-2 gap-6">
-            {["Mackenzie (Psicologia)", "Espec. Psico-Oncologia", "Espec. Cuidados Paliativos", "Aperfeiçoamento em Luto"].map((edu, i) => (
+            {["Psicologia (Universidade Mackenzie)", "Espec. Psico-Oncologia", "Espec. Cuidados Paliativos", "Espec. Tanatologia", "Espec. Neurociência (UNIFESP)"].map((edu, i) => (
               <ScrollReveal key={i} direction="up" delay={i * 100}>
                 <div className="p-5 border border-border rounded-2xl flex items-center gap-3 bg-card hover-lift">
                   <BookOpen size={20} className="text-primary" />

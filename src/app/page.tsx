@@ -10,6 +10,8 @@ import {
   Award,
   Calendar,
   Speech,
+  Brain,
+  GraduationCap,
   X
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -113,54 +115,72 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Temas Centrais */}
+          {/* Áreas de Atuação */}
           <section className="py-24 bg-secondary/50 px-4">
             <div className="max-w-7xl mx-auto text-center mb-16">
               <ScrollReveal direction="up">
-                <h2 className="text-4xl font-headline mb-4">Temas Centrais</h2>
+                <h2 className="text-4xl font-headline mb-4">Áreas de Atuação</h2>
                 <div className="w-20 h-1.5 bg-gradient-to-r from-primary to-accent mx-auto rounded-full"></div>
               </ScrollReveal>
             </div>
-            <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-10">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
               {[
+                {
+                  title: "Psicologia Clínica",
+                  icon: "brain",
+                  color: "bg-primary",
+                  desc: "Escuta e cuidado psicológico destinados a adolescentes, adultos e idosos, com foco em saúde mental e emocional, no autoconhecimento e nas diversas experiências da vida.",
+                  full: "Área dedicada à compreensão dos processos psicológicos, emocionais, cognitivos, comportamentais e relacionais que atravessam a experiência humana.\n\nO acompanhamento psicológico oferece um espaço de escuta, acolhimento e reflexão, favorecendo a compreensão de si, das relações e das diferentes formas de vivenciar os acontecimentos da vida.\n\nEntre as demandas que podem ser trabalhadas estão:\n• Ansiedade, estresse e sofrimento emocional;\n• Autoconhecimento e desenvolvimento pessoal;\n• Relações interpessoais, familiares e afetivas;\n• Transições e mudanças nos ciclos da vida;\n• Sobrecarga emocional e profissional;\n• Autoestima, identidade e autonomia;\n• Processos de tomada de decisão;\n• Desenvolvimento de recursos psicológicos e estratégias de enfrentamento.\n\nO cuidado psicológico não se restringe aos momentos de crise ou adoecimento. Também é uma possibilidade de promoção da saúde mental, prevenção do sofrimento e construção de uma relação mais consciente consigo e com o mundo.\n\nNem todo processo psicológico é confortável. Algumas experiências nos convidam a revisitar histórias, reconhecer limites e compreender emoções que, muitas vezes, aprendemos a silenciar.\n\nA psicoterapia é um espaço para essas descobertas, respeitando a singularidade, a história e o tempo de cada pessoa.\n\nCuidar de si, da sua saúde mental é também reconhecer as próprias necessidades e possibilidades de transformação."
+                },
                 {
                   title: "Psico-Oncologia",
                   icon: "speech",
-                  color: "bg-purple-600",
+                  color: "bg-primary",
                   desc: "Acolhimento e intervenção a pessoas com câncer e familiares desde o diagnóstico, no tratamento, reabilitação e luto.",
                   full: "A Psico-oncologia é o cuidado que olha para além do diagnóstico.\nÉ a escuta que acolhe o medo após a notícia difícil.\nÉ o espaço onde a dor pode ser nomeada.\nÉ o apoio nas decisões complexas, nas mudanças do corpo, nas incertezas do tratamento.\n\nA Psico-oncologia cuida do paciente, da família e também da equipe de saúde, integrando o olhar técnico à dimensão humana do adoecer.\n\nDo diagnóstico aos cuidados paliativos, da esperança à elaboração do luto, seu papel é sustentar sentido, dignidade e qualidade de vida — mesmo em meio à vulnerabilidade.\n\nPorque onde há vida, há subjetividade.\nE onde há subjetividade, há cuidado possível."
                 },
                 {
                   title: "Cuidados Paliativos",
                   icon: "butterfly",
-                  color: "bg-purple-600",
+                  color: "bg-primary",
                   desc: "Qualidade de vida e manejo emocional de doenças graves.",
                   full: "Os cuidados paliativos NÃO é sobre abandono e SIM  \"Há o que fazer, junto de\" e desde o diagnóstico de uma doença grave e que ameace a continuidade da vida.\n\nÉ oferecer, junto a sua equipe médica, uma jornada de cuidado mais próximo do que é importante para você, respeitando sua dignidade.\n\nDoenças graves atravessam o corpo — mas também atravessam a identidade, os vínculos, os projetos e o sentido da existência.\n\nOs cuidados paliativos atuam justamente nesse território sensível:\n✔️ Acolhendo o sofrimento emocional\n✔️ Favorecendo comunicação clara e ética\n✔️ Sustentando decisões difíceis\n✔️ Cuidando da família e da rede de apoio\n✔️ Promovendo qualidade de vida e alívio possível do sofrimento\n\nO manejo emocional não é um detalhe do tratamento — ele é parte essencial do cuidado. Há sempre alguém ali, com história, valores, medos e desejos. Cuidar é também sustentar o que é humano quando a vida se torna frágil."
                 },
                 {
                   title: "Clínica do Luto",
                   icon: "handheart",
-                  color: "bg-purple-600",
+                  color: "bg-primary",
                   desc: "Acolhimento aos processos de perdas. Suporte a dor da ausência.",
                   full: "O luto é um processo natural diante de uma perda significativa. É uma resposta complexa à perda, para além da morte de pessoas e pets (animais), ampliando para términos, doenças ou mudanças significativas.\n\nCada pessoa vivencia a perda de maneira singular, conforme sua história, vínculo estabelecido, contexto da morte ou da ruptura.\n\nA Clínica do Luto oferece atendimento psicológico fundamentado em referenciais técnicos sobre processos de perda, luto antecipatório e luto complicado/prolongado.\n\nO acompanhamento é indicado para pessoas que apresentam:\n\n• Necessidade de acolhimento ao luto, compreensão do processo e enfrentamento ao novo cenário que se apresenta;\n• Sofrimento intenso e persistente após uma perda;\n• Dificuldade de retomar atividades e vínculos;\n• Sentimentos recorrentes de culpa, ambivalência ou revolta;\n• Impacto significativo no sono, apetite e funcionamento diário;\n• Lutos traumáticos ou inesperados;\n• Lutos que se tornaram prolongados ou difíceis de elaborar;\n• Perdas gestacionais e neonatais;\n• Perdas de pet (animais);\n• Perdas traumáticas ou inesperadas;\n• Vivência de luto antecipatório diante de doenças graves.\n\nO objetivo do atendimento é:\n\n✔️ Favorecer a elaboração psíquica da perda\n✔️ Auxiliar na integração da ausência à história de vida\n✔️ Prevenir complicações emocionais associadas ao luto\n✔️ Promover reorganização interna e adaptação à nova realidade\n✔️ Ressignificar a história preservando a história de vínculo.\n\nO processo terapêutico respeita o tempo individual, prioriza escuta qualificada e atua na construção de sentidos possíveis diante da perda.\n\nVocê não precisa atravessar o luto sozinho(a)."
                 },
+                {
+                  title: "Educação e Desenvolvimento Profissional",
+                  icon: "graduation",
+                  color: "bg-primary",
+                  desc: "Palestras, aulas, supervisões e capacitações para estudantes, profissionais, equipes e instituições, articulando teoria, prática e desenvolvimento de competências no cuidado em saúde.",
+                  full: "A educação é uma importante ferramenta de transformação das práticas profissionais e das relações de cuidado.\n\nA proposta é oferecer espaços de aprendizagem, reflexão e troca de experiências, articulando teoria e prática nos seguintes temas:\n• Psicologia Clínica e Psico-Oncologia;\n• Luto e seus processos;\n• Cuidados Paliativos;\n• Saúde mental e inteligência emocional;\n• Comunicação em saúde e relações interpessoais;\n• Autoconhecimento e autocuidado profissional;\n• Trabalho e carreira;\n• Humanização e práticas interdisciplinares;\n• Gestão, qualidade e processos de cuidado.\n\nAs atividades podem ser desenvolvidas de acordo com as necessidades de profissionais, instituições de ensino, serviços de saúde e organizações.\n\nDesenvolver competências é também ampliar as possibilidades de cuidar de si, do outro e das relações que construímos no exercício profissional."
+                },
               ].map((item, idx) => (
                 <ScrollReveal key={idx} direction="up" delay={idx * 100}>
-                  <CardMovingBorder className="bg-card shadow-sm transition-all duration-300 group" borderRadius="2.5rem">
-                    <div className="p-10">
-                      <div className={`w-14 h-14 ${item.color} text-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+                  <CardMovingBorder className="bg-card shadow-sm transition-all duration-300 group h-full" borderRadius="2rem">
+                    <div className="p-6 flex flex-col h-full">
+                      <div className={`w-12 h-12 ${item.color} text-white rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform shrink-0`}>
                         {item.icon === 'butterfly' ? (
-                          <Image src="/images/butterfly.png" alt="Borboleta" width={28} height={28} className="invert" />
+                          <Image src="/images/butterfly.png" alt="Borboleta" width={24} height={24} className="invert" />
                         ) : item.icon === 'speech' ? (
-                          <Speech size={28} />
+                          <Speech size={24} />
+                        ) : item.icon === 'brain' ? (
+                          <Brain size={24} />
+                        ) : item.icon === 'graduation' ? (
+                          <GraduationCap size={24} />
                         ) : (
-                          <HandHeart size={28} />
+                          <HandHeart size={24} />
                         )}
                       </div>
-                      <h3 className="text-2xl font-headline mb-4">{item.title}</h3>
-                      <p className="text-muted-foreground mb-6">{item.desc}</p>
-                      <button onClick={() => setModalContent({ title: item.title, text: item.full })} className="font-bold text-primary flex items-center gap-2 group-hover:gap-4 transition-all">
-                        Saiba mais <ArrowRight size={18} />
+                      <h3 className="text-lg font-headline font-bold mb-3 leading-snug">{item.title}</h3>
+                      <p className="text-sm text-muted-foreground mb-5 flex-grow">{item.desc}</p>
+                      <button onClick={() => setModalContent({ title: item.title, text: item.full })} className="font-bold text-sm text-primary flex items-center gap-2 group-hover:gap-3 transition-all mt-auto">
+                        Saiba mais <ArrowRight size={16} />
                       </button>
                     </div>
                   </CardMovingBorder>
@@ -242,7 +262,7 @@ export default function Home() {
                   realEventos.map((e, i) => (
                     <ScrollReveal key={e.id} direction="left" delay={i * 100}>
                       <Link href="/galeria" className="block group">
-                        <div className="flex items-center gap-4 p-5 bg-purple-50/90 rounded-2xl border border-primary/10 hover:shadow-lg transition-all">
+                        <div className="flex items-center gap-4 p-5 bg-secondary/95 rounded-2xl border border-primary/10 hover:shadow-lg transition-all">
                           <div className="w-16 h-16 relative rounded-xl overflow-hidden flex-shrink-0 border-2 border-primary/10">
                             <Image src={e.coverImage} alt={e.title} fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
                           </div>
@@ -250,7 +270,7 @@ export default function Home() {
                             <span className="text-[10px] uppercase tracking-widest text-primary font-bold">
                               {e.date.toDate().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' })}
                             </span>
-                            <h4 className="font-bold leading-tight text-purple-950 group-hover:text-primary transition-colors">{e.title}</h4>
+                            <h4 className="font-bold leading-tight text-foreground group-hover:text-primary transition-colors">{e.title}</h4>
                           </div>
                           <ArrowRight className="w-5 h-5 text-primary opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all font-bold" />
                         </div>

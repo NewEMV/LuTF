@@ -1,7 +1,17 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import localFont from "next/font/local";
 import { Suspense } from "react";
 import "./globals.css";
+
+const nunito = localFont({
+  src: [
+    { path: "./fonts/Nunito-Regular.ttf", style: "normal" },
+    { path: "./fonts/Nunito-Italic.ttf", style: "italic" },
+  ],
+  variable: "--font-nunito",
+  display: "swap",
+});
 import { AuthProvider } from '@/contexts/AuthContext';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import { CookieConsent } from '@/components/cookie-consent';
@@ -26,12 +36,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="pt-BR" className={nunito.variable} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Allison&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Allison&display=swap"
           rel="stylesheet"
         />
       </head>

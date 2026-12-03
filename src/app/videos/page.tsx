@@ -42,7 +42,7 @@ export default function VideoListPage() {
                     <ScrollReveal direction="up">
                         <h1 className="text-4xl md:text-6xl font-headline font-bold">Vídeos: Diálogos Abertos</h1>
                         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                            Conteúdo em vídeo sobre saúde emocional, oncologia e cuidados paliativos de forma leve e informativa.
+                            Conteúdo em vídeo com informação e reflexão que aproxima ciência, cuidado e experiências humanas, ampliando o olhar sobre a saúde mental e os diferentes momentos da vida.
                         </p>
                     </ScrollReveal>
                     <ScrollReveal direction="up" delay={100}>

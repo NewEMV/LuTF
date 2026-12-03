@@ -1,10 +1,15 @@
 'use client';
+import { useRef, useState } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Image from '@tiptap/extension-image';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { storage } from '@/lib/firebase';
+import imageCompression from 'browser-image-compression';
 import {
     Bold,
     Italic,
+    Underline as UnderlineIcon,
     List,
     ListOrdered,
     Heading1,
@@ -14,8 +19,13 @@ import {
     Code,
     Undo,
     Redo,
+    Link2,
+    Unlink,
+    ImagePlus,
+    Loader2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 
@@ -34,23 +44,40 @@ export function RichTextEditor({
     className,
     disabled = false,
 }: RichTextEditorProps) {
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const [uploadingImage, setUploadingImage] = useState(false);
+    const [showLinkInput, setShowLinkInput] = useState(false);
+    const [linkUrl, setLinkUrl] = useState('');
+
     const editor = useEditor({
+        immediatelyRender: false,
         extensions: [
             StarterKit.configure({
                 heading: {
                     levels: [1, 2, 3],
                 },
+                link: {
+                    openOnClick: false,
+                    HTMLAttributes: {
+                        target: '_blank',
+                        rel: 'noopener noreferrer',
+                        class: 'text-primary underline underline-offset-4 hover:opacity-80',
+                    },
+                },
             }),
             Image.configure({
-                inline: true,
+                inline: false,
                 allowBase64: true,
+                HTMLAttributes: {
+                    class: 'rounded-xl max-w-full h-auto my-6 mx-auto shadow-md',
+                },
             }),
         ],
         content,
         editorProps: {
             attributes: {
                 class: cn(
-                    'prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none focus:outline-none min-h-[300px] p-4',
+                    'prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none focus:outline-none min-h-[300px] p-4 dark:prose-invert',
                     disabled && 'opacity-50 cursor-not-allowed'
                 ),
             },
@@ -64,6 +91,54 @@ export function RichTextEditor({
     if (!editor) {
         return null;
     }
+
+    const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        try {
+            setUploadingImage(true);
+            const compressedFile = await imageCompression(file, {
+                maxSizeMB: 2,
+                maxWidthOrHeight: 1600,
+                useWebWorker: true,
+            });
+            const fileName = `${Date.now()}-${file.name}`;
+            const storageRef = ref(storage, `posts/inline/${fileName}`);
+            await uploadBytes(storageRef, compressedFile);
+            const downloadURL = await getDownloadURL(storageRef);
+
+            editor.chain().focus().setImage({ src: downloadURL, alt: file.name }).run();
+        } catch (err) {
+            console.error('Erro ao enviar imagem no editor:', err);
+            alert('Erro ao enviar imagem. Tente novamente.');
+        } finally {
+            setUploadingImage(false);
+            if (fileInputRef.current) {
+                fileInputRef.current.value = '';
+            }
+        }
+    };
+
+    const handleOpenLinkInput = () => {
+        const previousUrl = editor.getAttributes('link').href || '';
+        setLinkUrl(previousUrl);
+        setShowLinkInput((prev) => !prev);
+    };
+
+    const handleApplyLink = () => {
+        const trimmed = linkUrl.trim();
+        if (!trimmed) {
+            editor.chain().focus().extendMarkRange('link').unsetLink().run();
+        } else {
+            const href = /^https?:\/\//i.test(trimmed) || trimmed.startsWith('/') || trimmed.startsWith('mailto:')
+                ? trimmed
+                : `https://${trimmed}`;
+            editor.chain().focus().extendMarkRange('link').setLink({ href }).run();
+        }
+        setShowLinkInput(false);
+        setLinkUrl('');
+    };
 
     const MenuButton = ({
         onClick,
@@ -108,6 +183,13 @@ export function RichTextEditor({
                     disabled={!editor.can().chain().focus().toggleItalic().run()}
                     icon={Italic}
                     label="Itálico"
+                />
+                <MenuButton
+                    onClick={() => editor.chain().focus().toggleUnderline().run()}
+                    active={editor.isActive('underline')}
+                    disabled={!editor.can().chain().focus().toggleUnderline().run()}
+                    icon={UnderlineIcon}
+                    label="Sublinhado"
                 />
 
                 <Separator orientation="vertical" className="mx-1 h-6" />
@@ -164,6 +246,44 @@ export function RichTextEditor({
                 <Separator orientation="vertical" className="mx-1 h-6" />
 
                 <MenuButton
+                    onClick={handleOpenLinkInput}
+                    active={editor.isActive('link') || showLinkInput}
+                    icon={Link2}
+                    label="Inserir ou Editar Link"
+                />
+                {editor.isActive('link') && (
+                    <MenuButton
+                        onClick={() => editor.chain().focus().unsetLink().run()}
+                        icon={Unlink}
+                        label="Remover Link"
+                    />
+                )}
+                <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={disabled || uploadingImage}
+                    className="h-8 w-8 p-0"
+                    title="Inserir Imagem no Texto"
+                >
+                    {uploadingImage ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                        <ImagePlus className="h-4 w-4" />
+                    )}
+                </Button>
+                <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    onChange={handleImageUpload}
+                    className="hidden"
+                />
+
+                <Separator orientation="vertical" className="mx-1 h-6" />
+
+                <MenuButton
                     onClick={() => editor.chain().focus().undo().run()}
                     disabled={!editor.can().chain().focus().undo().run()}
                     icon={Undo}
@@ -177,6 +297,39 @@ export function RichTextEditor({
                 />
             </div>
 
+            {showLinkInput && (
+                <div className="flex items-center gap-2 p-2 border-b border-border bg-muted/30">
+                    <Input
+                        type="url"
+                        value={linkUrl}
+                        onChange={(e) => setLinkUrl(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                                e.preventDefault();
+                                handleApplyLink();
+                            } else if (e.key === 'Escape') {
+                                setShowLinkInput(false);
+                            }
+                        }}
+                        placeholder="https://exemplo.com"
+                        className="h-8 text-sm"
+                        autoFocus
+                    />
+                    <Button type="button" size="sm" onClick={handleApplyLink} className="h-8">
+                        Aplicar
+                    </Button>
+                    <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setShowLinkInput(false)}
+                        className="h-8"
+                    >
+                        Cancelar
+                    </Button>
+                </div>
+            )}
+
             {/* Editor */}
             <EditorContent editor={editor} className="bg-background" />
 
@@ -184,6 +337,39 @@ export function RichTextEditor({
             <div className="px-4 py-2 text-xs text-muted-foreground border-t border-border bg-muted/30">
                 {editor.storage.characterCount?.characters() || 0} caracteres
             </div>
+
+            {showLinkInput && (
+                <div className="flex items-center gap-2 p-2 border-b border-border bg-muted/30">
+                    <Input
+                        type="url"
+                        value={linkUrl}
+                        onChange={(e) => setLinkUrl(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                                e.preventDefault();
+                                handleApplyLink();
+                            } else if (e.key === 'Escape') {
+                                setShowLinkInput(false);
+                            }
+                        }}
+                        placeholder="https://exemplo.com"
+                        className="h-8 text-sm"
+                        autoFocus
+                    />
+                    <Button type="button" size="sm" onClick={handleApplyLink} className="h-8">
+                        Aplicar
+                    </Button>
+                    <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setShowLinkInput(false)}
+                        className="h-8"
+                    >
+                        Cancelar
+                    </Button>
+                </div>
+            )}
         </div>
     );
 }

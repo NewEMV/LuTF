@@ -35,6 +35,7 @@ export default function BlogFormPage() {
     const [coverImageAlt, setCoverImageAlt] = useState('');
     const [categories, setCategories] = useState('');
     const [tags, setTags] = useState('');
+    const [author, setAuthor] = useState('Luciana Telles');
     const [isPinned, setIsPinned] = useState(false);
     const [status, setStatus] = useState<'draft' | 'published'>('draft');
 
@@ -79,6 +80,7 @@ export default function BlogFormPage() {
             setExcerpt(post.excerpt);
             setCoverImage(post.coverImage);
             setCoverImageAlt(post.coverImageAlt);
+            setAuthor(post.author || 'Luciana Telles');
             setCategories(post.categories.join(', '));
             setTags(post.tags.join(', '));
             setIsPinned(post.isPinned);
@@ -118,7 +120,7 @@ export default function BlogFormPage() {
                 excerpt: excerpt || content.substring(0, 160).replace(/<[^>]*>/g, ''),
                 coverImage: coverImage || '',
                 coverImageAlt: coverImageAlt || '',
-                author: user?.displayName || user?.email || 'Admin',
+                author: author.trim() || user?.name || user?.email || 'Luciana Telles',
                 publishedAt: publishNow ? Timestamp.now() : null,
                 status: publishNow ? 'published' as const : 'draft' as const,
                 categories: categories
@@ -329,6 +331,19 @@ export default function BlogFormPage() {
                             storagePath="posts"
                             altText={coverImageAlt}
                             onAltTextChange={setCoverImageAlt}
+                        />
+                    </div>
+
+                    {/* Autor */}
+                    <div className="space-y-2">
+                        <Label htmlFor="author">
+                            Autor do Post
+                        </Label>
+                        <Input
+                            id="author"
+                            value={author}
+                            onChange={(e) => setAuthor(e.target.value)}
+                            placeholder="Luciana Telles"
                         />
                     </div>
 
