@@ -261,7 +261,7 @@ export default function Home() {
                 {realEventos.length > 0 ? (
                   realEventos.map((e, i) => (
                     <ScrollReveal key={e.id} direction="left" delay={i * 100}>
-                      <Link href="/galeria" className="block group">
+                      <Link href={`/galeria?evento=${encodeURIComponent(e.title)}`} className="block group">
                         <div className="flex items-center gap-4 p-5 bg-secondary/95 rounded-2xl border border-primary/10 hover:shadow-lg transition-all">
                           <div className="w-16 h-16 relative rounded-xl overflow-hidden flex-shrink-0 border-2 border-primary/10">
                             <Image src={e.coverImage} alt={e.title} fill className="object-cover group-hover:scale-110 transition-transform duration-500" />

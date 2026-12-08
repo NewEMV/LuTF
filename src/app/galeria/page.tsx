@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useSearchParams, useRouter } from 'next/navigation';
 import {
     ChevronLeft,
     ImageIcon,
@@ -17,27 +18,28 @@ import type { GaleriaAlbum, GaleriaImage } from '@/types/galeria';
 import { ScrollReveal } from '@/components/scroll-reveal';
 import { PageLoader } from '@/components/page-loader';
 
-export default function PublicGaleriaPage() {
+function normalizeText(text: string): string {
+    return text
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function PublicGaleriaContent() {
+    const searchParams = useSearchParams();
+    const router = useRouter();
+    const eventoParam = searchParams.get('evento');
+    const albumParam = searchParams.get('album');
+
     const [albums, setAlbums] = useState<GaleriaAlbum[]>([]);
     const [selectedAlbum, setSelectedAlbum] = useState<GaleriaAlbum | null>(null);
     const [images, setImages] = useState<GaleriaImage[]>([]);
     const [loading, setLoading] = useState(true);
     const [imagesLoading, setImagesLoading] = useState(false);
     const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
-
-    useEffect(() => {
-        const loadInitialData = async () => {
-            try {
-                const albumsData = await getAlbums();
-                setAlbums(albumsData);
-            } catch (error) {
-                console.error("Erro ao carregar álbuns:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-        loadInitialData();
-    }, []);
 
     const handleSelectAlbum = async (album: GaleriaAlbum) => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -52,6 +54,44 @@ export default function PublicGaleriaPage() {
             setImagesLoading(false);
         }
     };
+
+    const handleBackToAlbums = () => {
+        setSelectedAlbum(null);
+        setImages([]);
+        if (eventoParam || albumParam) {
+            router.replace('/galeria', { scroll: false });
+        }
+    };
+
+    useEffect(() => {
+        const loadInitialData = async () => {
+            try {
+                const albumsData = await getAlbums();
+                setAlbums(albumsData);
+
+                const target = albumParam || eventoParam;
+                if (target && albumsData.length > 0) {
+                    const normalizedTarget = normalizeText(target);
+                    const matched =
+                        albumsData.find((a) => a.id === target || a.slug === target) ||
+                        albumsData.find((a) => normalizeText(a.name) === normalizedTarget) ||
+                        albumsData.find((a) => {
+                            const normName = normalizeText(a.name);
+                            return normName.includes(normalizedTarget) || normalizedTarget.includes(normName);
+                        });
+
+                    if (matched) {
+                        await handleSelectAlbum(matched);
+                    }
+                }
+            } catch (error) {
+                console.error("Erro ao carregar álbuns:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        loadInitialData();
+    }, [albumParam, eventoParam]);
 
     if (loading) return <PageLoader />;
 
@@ -95,7 +135,7 @@ export default function PublicGaleriaPage() {
                         <div className="space-y-10">
                             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                                 <div className="space-y-2">
-                                    <Button variant="ghost" onClick={() => setSelectedAlbum(null)} className="p-0 hover:bg-transparent text-muted-foreground hover:text-primary">
+                                    <Button variant="ghost" onClick={handleBackToAlbums} className="p-0 hover:bg-transparent text-muted-foreground hover:text-primary">
                                         <ChevronLeft className="w-4 h-4 mr-1" /> Todos os Álbuns
                                     </Button>
                                     <h2 className="text-4xl font-headline font-bold">{selectedAlbum.name}</h2>
@@ -144,5 +184,13 @@ export default function PublicGaleriaPage() {
                 </div>
             )}
         </div>
+    );
+}
+
+export default function PublicGaleriaPage() {
+    return (
+        <Suspense fallback={<PageLoader />}>
+            <PublicGaleriaContent />
+        </Suspense>
     );
 }
