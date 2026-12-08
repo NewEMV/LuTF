@@ -64,7 +64,7 @@ export default function VideoPage() {
 
             <main className="pt-32 pb-20 px-4 max-w-5xl mx-auto space-y-12">
                 <ScrollReveal direction="up">
-                    <Link href="/#vlog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
+                    <Link href="/videos" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
                         <ArrowLeft size={16} /> Voltar para Vídeos
                     </Link>
                 </ScrollReveal>

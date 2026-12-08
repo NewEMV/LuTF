@@ -86,7 +86,7 @@ export default function BlogPostPage() {
             <main className="pt-32 pb-20 px-4">
                 <article className="max-w-4xl mx-auto space-y-8">
                     <ScrollReveal direction="up">
-                        <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors group">
+                        <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors group">
                             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
                             Voltar para o blog
                         </Link>
