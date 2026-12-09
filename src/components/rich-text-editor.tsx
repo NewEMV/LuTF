@@ -23,6 +23,9 @@ import {
     Unlink,
     ImagePlus,
     Loader2,
+    AlignLeft,
+    AlignCenter,
+    AlignRight,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -37,6 +40,46 @@ interface RichTextEditorProps {
     disabled?: boolean;
 }
 
+const CustomImage = Image.extend({
+    addAttributes() {
+        return {
+            ...this.parent?.(),
+            width: {
+                default: '100%',
+                parseHTML: (element) => element.getAttribute('data-width') || element.style.width || '100%',
+                renderHTML: (attributes) => ({
+                    'data-width': attributes.width || '100%',
+                }),
+            },
+            align: {
+                default: 'center',
+                parseHTML: (element) => element.getAttribute('data-align') || 'center',
+                renderHTML: (attributes) => ({
+                    'data-align': attributes.align || 'center',
+                }),
+            },
+        };
+    },
+    renderHTML({ HTMLAttributes }) {
+        const width = HTMLAttributes['data-width'] || '100%';
+        const align = HTMLAttributes['data-align'] || 'center';
+        const marginStyle =
+            align === 'left'
+                ? 'margin-left: 0; margin-right: auto;'
+                : align === 'right'
+                  ? 'margin-left: auto; margin-right: 0;'
+                  : 'margin-left: auto; margin-right: auto;';
+
+        return [
+            'img',
+            {
+                ...HTMLAttributes,
+                style: `display: block; width: ${width}; max-width: 100%; height: auto; ${marginStyle}`,
+            },
+        ];
+    },
+});
+
 export function RichTextEditor({
     content,
     onChange,
@@ -48,6 +91,7 @@ export function RichTextEditor({
     const [uploadingImage, setUploadingImage] = useState(false);
     const [showLinkInput, setShowLinkInput] = useState(false);
     const [linkUrl, setLinkUrl] = useState('');
+    const [, setSelectionTick] = useState(0);
 
     const editor = useEditor({
         immediatelyRender: false,
@@ -65,11 +109,11 @@ export function RichTextEditor({
                     },
                 },
             }),
-            Image.configure({
+            CustomImage.configure({
                 inline: false,
                 allowBase64: true,
                 HTMLAttributes: {
-                    class: 'rounded-xl max-w-full h-auto my-6 mx-auto shadow-md',
+                    class: 'rounded-xl my-6 shadow-md cursor-pointer',
                 },
             }),
         ],
@@ -84,6 +128,9 @@ export function RichTextEditor({
         },
         onUpdate: ({ editor }) => {
             onChange(editor.getHTML());
+        },
+        onSelectionUpdate: () => {
+            setSelectionTick((t) => t + 1);
         },
         editable: !disabled,
     });
@@ -327,6 +374,46 @@ export function RichTextEditor({
                     >
                         Cancelar
                     </Button>
+                </div>
+            )}
+
+            {editor.isActive('image') && (
+                <div className="flex items-center gap-2 p-2 border-b border-border bg-muted/30 flex-wrap text-xs">
+                    <span className="font-medium text-muted-foreground mr-1">Imagem:</span>
+                    {(['25%', '50%', '75%', '100%'] as const).map((w) => {
+                        const currentWidth = editor.getAttributes('image').width || '100%';
+                        return (
+                            <Button
+                                key={w}
+                                type="button"
+                                size="sm"
+                                variant={currentWidth === w ? 'default' : 'outline'}
+                                onClick={() => editor.chain().focus().updateAttributes('image', { width: w }).run()}
+                                className="h-7 px-2 text-xs"
+                            >
+                                {w}
+                            </Button>
+                        );
+                    })}
+                    <Separator orientation="vertical" className="mx-1 h-5" />
+                    <MenuButton
+                        onClick={() => editor.chain().focus().updateAttributes('image', { align: 'left' }).run()}
+                        active={editor.getAttributes('image').align === 'left'}
+                        icon={AlignLeft}
+                        label="Alinhar à Esquerda"
+                    />
+                    <MenuButton
+                        onClick={() => editor.chain().focus().updateAttributes('image', { align: 'center' }).run()}
+                        active={(editor.getAttributes('image').align || 'center') === 'center'}
+                        icon={AlignCenter}
+                        label="Centralizar"
+                    />
+                    <MenuButton
+                        onClick={() => editor.chain().focus().updateAttributes('image', { align: 'right' }).run()}
+                        active={editor.getAttributes('image').align === 'right'}
+                        icon={AlignRight}
+                        label="Alinhar à Direita"
+                    />
                 </div>
             )}
 
