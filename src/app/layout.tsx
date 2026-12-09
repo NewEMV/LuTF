@@ -23,8 +23,29 @@ import { AnalyticsTracker } from '@/components/analytics-tracker';
 const GA_ID = 'G-LHM1QM68RP';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.lucianatelles-psi.com.br'),
   title: "Luciana Telles Ferri | Psicologia",
   description: "Psicóloga com atuação no cuidado de pessoas em momentos de transição, com suporte e escuta qualificada.",
+  openGraph: {
+    type: 'website',
+    locale: 'pt_BR',
+    url: 'https://www.lucianatelles-psi.com.br',
+    siteName: 'Luciana Telles Ferri | Psicologia',
+    title: 'Luciana Telles Ferri | Psicologia',
+    description: 'Psicóloga com atuação no cuidado de pessoas em momentos de transição, com suporte e escuta qualificada.',
+    images: [
+      {
+        url: '/images/Hero.webp',
+        alt: 'Luciana Telles Ferri | Psicologia',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Luciana Telles Ferri | Psicologia',
+    description: 'Psicóloga com atuação no cuidado de pessoas em momentos de transição, com suporte e escuta qualificada.',
+    images: ['/images/Hero.webp'],
+  },
   verification: {
     google: "463thUJEFIyYdS8yeWmLbuVPc63EkKh0XarHP8AJ39I",
   },
