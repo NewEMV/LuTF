@@ -30,7 +30,7 @@ export function ImageUpload({
     storagePath,
     altText = '',
     onAltTextChange,
-    maxSizeMB = 5,
+    maxSizeMB = 0.3,
     className,
     disabled = false,
 }: ImageUploadProps) {
@@ -50,7 +50,7 @@ export function ImageUpload({
                 // Comprimir imagem
                 const options = {
                     maxSizeMB,
-                    maxWidthOrHeight: 1920,
+                    maxWidthOrHeight: 1200,
                     useWebWorker: true,
                 };
 
