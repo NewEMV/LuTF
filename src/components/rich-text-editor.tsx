@@ -63,18 +63,18 @@ const CustomImage = Image.extend({
     renderHTML({ HTMLAttributes }) {
         const width = HTMLAttributes['data-width'] || '100%';
         const align = HTMLAttributes['data-align'] || 'center';
-        const marginStyle =
+        const layoutStyle =
             align === 'left'
-                ? 'margin-left: 0; margin-right: auto;'
+                ? 'float: left; margin: 0.25rem 1.5rem 1rem 0;'
                 : align === 'right'
-                  ? 'margin-left: auto; margin-right: 0;'
-                  : 'margin-left: auto; margin-right: auto;';
+                  ? 'float: right; margin: 0.25rem 0 1rem 1.5rem;'
+                  : 'display: block; float: none; margin: 1.5rem auto;';
 
         return [
             'img',
             {
                 ...HTMLAttributes,
-                style: `display: block; width: ${width}; max-width: 100%; height: auto; ${marginStyle}`,
+                style: `width: ${width}; max-width: 100%; height: auto; ${layoutStyle}`,
             },
         ];
     },
@@ -121,7 +121,7 @@ export function RichTextEditor({
         editorProps: {
             attributes: {
                 class: cn(
-                    'prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none focus:outline-none min-h-[300px] p-4 dark:prose-invert',
+                    'prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none focus:outline-none min-h-[300px] p-4 dark:prose-invert flow-root',
                     disabled && 'opacity-50 cursor-not-allowed'
                 ),
             },

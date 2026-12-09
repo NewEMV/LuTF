@@ -127,7 +127,7 @@ export function BlogPostClient() {
 
                     <ScrollReveal direction="up" delay={500}>
                         <div
-                            className="prose prose-purple prose-lg dark:prose-invert max-w-none prose-headings:font-headline prose-p:text-muted-foreground prose-p:leading-relaxed"
+                            className="prose prose-purple prose-lg dark:prose-invert max-w-none prose-headings:font-headline prose-p:text-muted-foreground prose-p:leading-relaxed flow-root"
                             dangerouslySetInnerHTML={{ __html: post.content }}
                         />
                     </ScrollReveal>
